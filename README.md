@@ -1,8 +1,8 @@
 # HP ProBook 640 G1 Open-Source Firmware & Hardware Porting Project
 
-![CI](https://github.com/LightYagami28/hp-probook-640-g1-opensource/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/LightYagami28/hp-probook-640-g1-opensource)
-![Stars](https://img.shields.io/github/stars/LightYagami28/hp-probook-640-g1-opensource)
+![CI](https://github.com/LightYagamiDeveloper/hp-probook-640-g1-opensource/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/github/license/LightYagamiDeveloper/hp-probook-640-g1-opensource)
+![Stars](https://img.shields.io/github/stars/LightYagamiDeveloper/hp-probook-640-g1-opensource)
 
 Progetto completo di reverse engineering, dump hardware/firmware e porting
 open-source a **Coreboot** per il portatile **HP ProBook 640 G1**.
@@ -11,6 +11,14 @@ Tutti i componenti proprietari, le mappature hardware, i registri del chipset, i
 descrittori SPI e le tabelle ACPI sono stati estratti, decodificati e
 documentati per rendere l'intera piattaforma trasparente, modificabile e
 sbloccata.
+
+## Stato
+
+- Reverse engineering e documentazione di hardware, firmware e ACPI: complete in
+  `subsystems/`, `hardware_topology/`, `acpi/` e `firmware_dump/`.
+- Port coreboot (`coreboot/`): scritto, **non ancora compilato né provato su
+  hardware** con coreboot 26.09 (limiti in [`SPEC.md`](SPEC.md)).
+- Nessuna scrittura distruttiva eseguita sulla memoria non volatile del laptop.
 
 ---
 
@@ -172,6 +180,24 @@ tramite `libgfxinit` e gestione dell'Embedded Controller HP.
 
 ---
 
+## 🧪 Test e lint (script Python del sottosistema fingerprint)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest --cov=subsystems/02-fingerprint-vfs495/scripts --cov-report=term-missing
+.venv/bin/ruff check .
+.venv/bin/mypy subsystems/02-fingerprint-vfs495/scripts
+.venv/bin/bandit -r subsystems/02-fingerprint-vfs495/scripts -q
+.venv/bin/shellcheck subsystems/02-fingerprint-vfs495/scripts/*.sh
+```
+
+Gli stessi comandi girano in CI (`make test`, `make lint`); i test sono in
+`tests/test_vfs495_scripts.py`. La build coreboot non è coperta da test
+automatici.
+
+---
+
 ## 🛡️ Sicurezza Hardware e Flashing (Safe Coding)
 
 - **Zero Rischio Attuale**: Nessuna scrittura distruttiva è stata eseguita sulla
@@ -210,7 +236,9 @@ distribuiti qui:
 ## 🧰 Versioni di riferimento (2026-11-23)
 
 coreboot 26.09 (crossgcc: GCC 15.2.0, binutils 2.46.1, IASL 20251212), flashrom
-1.8.0. CI: markdownlint, lychee, gitleaks con azioni fissate per SHA.
+1.8.0. CI: markdownlint, lychee; test Python (pytest, ruff, mypy, bandit,
+pip-audit, shellcheck) con scansione SonarCloud/Codacy e azioni fissate per SHA
+(nessun gitleaks: il secret scanning nativo di GitHub è attivo).
 
 ## ⚖️ Licenza
 
