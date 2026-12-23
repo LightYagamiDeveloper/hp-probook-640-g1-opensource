@@ -3,6 +3,7 @@
 ![CI](https://github.com/LightYagamiDeveloper/hp-probook-640-g1-opensource/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/github/license/LightYagamiDeveloper/hp-probook-640-g1-opensource)
 ![Stars](https://img.shields.io/github/stars/LightYagamiDeveloper/hp-probook-640-g1-opensource)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Assembly-6E4C13)
 
 Progetto completo di reverse engineering, dump hardware/firmware e porting
 open-source a **Coreboot** per il portatile **HP ProBook 640 G1**.
