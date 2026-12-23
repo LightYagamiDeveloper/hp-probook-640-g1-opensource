@@ -1,4 +1,32 @@
+---
+repo: LightYagami28/hp-probook-640-g1-opensource
+tags: [roadmap]
+---
 # Roadmap
+
+## Obiettivo
+Port coreboot open source e reverse engineering hardware per HP ProBook 640 G1, per farlo funzionare come server headless h24.
+
+## In corso
+- PR #43 aperta: pulizia della configurazione SonarCloud.
+- Sostituzione preventiva dell'HDD SATA `/dev/sda` (settori pendenti SMART) con un SSD da 500 GB, con backup speculare.
+- Clone locale indietro di 7 commit rispetto alla main remota (al 2026-11-28).
+
+## Problemi noti
+- Il port coreboot non è mai stato compilato.
+- CI rossa su main (Sonar/Codacy) per token vecchio.
+- `data.vbt` non è incluso nel repository.
+- Il disco del target ha settori non correggibili: niente flash finché non è sostituito.
+
+## Blocchi
+- Token Codacy nuovo e accesso a GitLab.
+- Dati BIOS mancanti: non procedere al flash finché non sono identificati e acquisiti.
+- Macchina target `archlinux` (100.71.22.93), pinza Pomona e programmatore CH341A per il flash.
+- Decisione di Light sul momento del flash.
+
+## Prossimi passi aggiuntivi
+- Major arretrata: coreboot 26.09 da compilare e verificare.
+- Acquisire i dati BIOS mancanti in modo verificabile prima di qualsiasi scrittura.
 
 Stato aggiornato al 2026-11-21. I limiti noti del port sono in
 [SPEC.md](SPEC.md).
