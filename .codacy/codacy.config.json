@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "metadata": {
+    "source": "local",
+    "provider": null,
+    "organization": null,
+    "repositoryId": null,
+    "repositoryName": null,
+    "createdAt": "2026-12-27T20:48:04.864Z",
+    "updatedAt": "2026-12-27T20:59:14.827Z",
+    "languages": [
+      "C",
+      "JSON",
+      "Markdown",
+      "Python",
+      "Shell",
+      "YAML"
+    ]
+  },
+  "tools": [
+    {
+      "toolId": "markdownlint",
+      "localConfigurationFile": ".markdownlint.json",
+      "useLocalConfigurationFile": true,
+      "patterns": []
+    }
+  ],
+  "exclude": [
+    "acpi/**",
+    "hardware_topology/**",
+    "tests/**"
+  ]
+}
