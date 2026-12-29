@@ -2,6 +2,8 @@
 
 ## Non rilasciato
 
+- README: indice dei contenuti, titoli di sezione senza emoji e indice della
+  documentazione unificato.
 - Documentazione completa: SPEC.md, `docs/`, CONTRIBUTING, SECURITY.
 - CI: markdownlint, lychee, gitleaks (azioni fissate per SHA) e dependabot per
   le azioni.

@@ -1,8 +1,9 @@
 # HP ProBook 640 G1 Open-Source Firmware & Hardware Porting Project
 
-![CI](https://github.com/LightYagami28/hp-probook-640-g1-opensource/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/LightYagami28/hp-probook-640-g1-opensource)
-![Stars](https://img.shields.io/github/stars/LightYagami28/hp-probook-640-g1-opensource)
+![CI](https://github.com/LightYagamiDeveloper/hp-probook-640-g1-opensource/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/github/license/LightYagamiDeveloper/hp-probook-640-g1-opensource)
+![Stars](https://img.shields.io/github/stars/LightYagamiDeveloper/hp-probook-640-g1-opensource)
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Assembly-6E4C13)
 
 Progetto completo di reverse engineering, dump hardware/firmware e porting
 open-source a **Coreboot** per il portatile **HP ProBook 640 G1**.
@@ -12,9 +13,31 @@ descrittori SPI e le tabelle ACPI sono stati estratti, decodificati e
 documentati per rendere l'intera piattaforma trasparente, modificabile e
 sbloccata.
 
+## Indice
+
+- [Stato](#stato)
+- [Scheda Tecnica](#scheda-tecnica-della-macchina-target)
+- [Struttura del Repository](#struttura-del-repository)
+- [Sottosistemi](#sottosistemi-hardware--reverse-engineering-subsystems)
+- [Compilare Coreboot](#come-compilare-coreboot-per-hp-probook-640-g1)
+- [Test e lint](#test-e-lint-script-python-del-sottosistema-fingerprint)
+- [Sicurezza Hardware e Flashing](#sicurezza-hardware-e-flashing-safe-coding)
+- [File da estrarre in locale](#file-da-estrarre-in-locale)
+- [Documentazione](#documentazione)
+- [Versioni di riferimento](#versioni-di-riferimento-2026-11-23)
+- [Licenza](#licenza)
+
+## Stato
+
+- Reverse engineering e documentazione di hardware, firmware e ACPI: complete in
+  `subsystems/`, `hardware_topology/`, `acpi/` e `firmware_dump/`.
+- Port coreboot (`coreboot/`): scritto, **non ancora compilato né provato su
+  hardware** con coreboot 26.09 (limiti in [`SPEC.md`](SPEC.md)).
+- Nessuna scrittura distruttiva eseguita sulla memoria non volatile del laptop.
+
 ---
 
-## 💻 Scheda Tecnica della Macchina Target
+## Scheda Tecnica della Macchina Target
 
 - **Modello**: HP ProBook 640 G1 (Subsystem ID: `103c:1993`)
 - **Processore**: Intel Core i5-4210M @ 2.60GHz (Haswell Mobile, 2 core / 4
@@ -35,7 +58,7 @@ sbloccata.
 
 ---
 
-## 📂 Struttura del Repository
+## Struttura del Repository
 
 ```text
 coreboot/               Porting coreboot (src/mainboard/hp/probook_640_g1)
@@ -88,7 +111,7 @@ security_and_flashing/  Guida sicurezza hardware e procedura flash
 
 ---
 
-## 🧩 Sottosistemi Hardware & Reverse Engineering (`subsystems/`)
+## Sottosistemi Hardware & Reverse Engineering (`subsystems/`)
 
 Ogni singolo componente hardware del portatile è analizzato, decodificato e
 documentato nella propria cartella:
@@ -126,7 +149,7 @@ documentato nella propria cartella:
 
 ---
 
-## 🚀 Come Compilare Coreboot per HP ProBook 640 G1
+## Come Compilare Coreboot per HP ProBook 640 G1
 
 Il porting è nella directory `coreboot/`, scritto per l'albero di Coreboot.
 **Non è stato ancora compilato né provato su hardware con coreboot 26.09**: vedi
@@ -172,7 +195,25 @@ tramite `libgfxinit` e gestione dell'Embedded Controller HP.
 
 ---
 
-## 🛡️ Sicurezza Hardware e Flashing (Safe Coding)
+## Test e lint (script Python del sottosistema fingerprint)
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/pytest --cov=subsystems/02-fingerprint-vfs495/scripts --cov-report=term-missing
+.venv/bin/ruff check .
+.venv/bin/mypy subsystems/02-fingerprint-vfs495/scripts
+.venv/bin/bandit -r subsystems/02-fingerprint-vfs495/scripts -q
+.venv/bin/shellcheck subsystems/02-fingerprint-vfs495/scripts/*.sh
+```
+
+Gli stessi comandi girano in CI (`make test`, `make lint`); i test sono in
+`tests/test_vfs495_scripts.py`. La build coreboot non è coperta da test
+automatici.
+
+---
+
+## Sicurezza Hardware e Flashing (Safe Coding)
 
 - **Zero Rischio Attuale**: Nessuna scrittura distruttiva è stata eseguita sulla
   memoria non volatile del laptop.
@@ -187,7 +228,7 @@ tramite `libgfxinit` e gestione dell'Embedded Controller HP.
 
 ---
 
-## 📦 File da estrarre in locale
+## File da estrarre in locale
 
 Per compilare e per il ripristino servono file proprietari che **non** sono
 distribuiti qui:
@@ -198,7 +239,7 @@ distribuiti qui:
 - Dump della flash SPI (`flashrom -p ch341a_spi -r dump1.bin`, vedi la guida) e
   regioni estratte con `ifdtool -x`: da tenere in un backup privato.
 
-## 📚 Documentazione
+## Documentazione
 
 - [`SPEC.md`](SPEC.md): specifica, stack con versioni, limiti, roadmap.
 - [`docs/architettura.md`](docs/architettura.md),
@@ -206,19 +247,18 @@ distribuiti qui:
   [`docs/sicurezza.md`](docs/sicurezza.md).
 - [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md),
   [`CHANGELOG.md`](CHANGELOG.md).
+- [Indice della documentazione](docs/README.md).
 
-## 🧰 Versioni di riferimento (2026-11-23)
+## Versioni di riferimento (2026-11-23)
 
 coreboot 26.09 (crossgcc: GCC 15.2.0, binutils 2.46.1, IASL 20251212), flashrom
-1.8.0. CI: markdownlint, lychee, gitleaks con azioni fissate per SHA.
+1.8.0. CI: markdownlint, lychee; test Python (pytest, ruff, mypy, bandit,
+pip-audit, shellcheck) con scansione SonarCloud/Codacy e azioni fissate per SHA
+(nessun gitleaks: il secret scanning nativo di GitHub è attivo).
 
-## ⚖️ Licenza
+## Licenza
 
 - Port coreboot (`coreboot/`): **GPL-2.0-only**, testo in [`LICENSE`](LICENSE).
 - Dump hardware e tabelle ACPI decompilate: non coperti dalla GPL, diritti dei
   rispettivi titolari; seriali e UUID oscurati.
 - Dettagli, file esclusi e marchi: [`NOTICE.md`](NOTICE.md).
-
-## Documentazione
-
-[Indice documentazione](docs/README.md).
