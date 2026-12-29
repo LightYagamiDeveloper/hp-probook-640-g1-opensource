@@ -5,26 +5,36 @@ tags: [roadmap]
 # Roadmap
 
 ## Obiettivo
-Port coreboot open source e reverse engineering hardware per HP ProBook 640 G1, per farlo funzionare come server headless h24.
+
+Port coreboot open source e reverse engineering hardware per HP ProBook 640 G1,
+per farlo funzionare come server headless h24.
 
 ## In corso
+
 - PR #43 aperta: pulizia della configurazione SonarCloud.
-- Sostituzione preventiva dell'HDD SATA `/dev/sda` (settori pendenti SMART) con un SSD da 500 GB, con backup speculare.
+- Sostituzione preventiva dell'HDD SATA `/dev/sda` (settori pendenti SMART) con
+  un SSD da 500 GB, con backup speculare.
 - Clone locale indietro di 7 commit rispetto alla main remota (al 2026-11-28).
 
 ## Problemi noti
-- Il port coreboot non è mai stato compilato.
+
+- Il port coreboot non � mai stato compilato.
 - CI rossa su main (Sonar/Codacy) per token vecchio.
-- `data.vbt` non è incluso nel repository.
-- Il disco del target ha settori non correggibili: niente flash finché non è sostituito.
+- `data.vbt` non � incluso nel repository.
+- Il disco del target ha settori non correggibili: niente flash finch� non �
+  sostituito.
 
 ## Blocchi
+
 - Token Codacy nuovo e accesso a GitLab.
-- Dati BIOS mancanti: non procedere al flash finché non sono identificati e acquisiti.
-- Macchina target `archlinux` (100.71.22.93), pinza Pomona e programmatore CH341A per il flash.
+- Dati BIOS mancanti: non procedere al flash finch� non sono identificati e
+  acquisiti.
+- Macchina target `archlinux` (100.71.22.93), pinza Pomona e programmatore
+  CH341A per il flash.
 - Decisione di Light sul momento del flash.
 
 ## Prossimi passi aggiuntivi
+
 - Major arretrata: coreboot 26.09 da compilare e verificare.
 - Acquisire i dati BIOS mancanti in modo verificabile prima di qualsiasi scrittura.
 
@@ -53,10 +63,10 @@ non autorizzati.
 
 ## Prossimi passi
 
-1. **Compilare il port su coreboot 26.09.** Oggi non è mai stato
+1. **Compilare il port su coreboot 26.09.** Oggi non � mai stato
    compilato: aspettarsi errori di API da correggere.
    Vedi [docs/sviluppo.md](docs/sviluppo.md).
-2. **Estrarre `data.vbt`** dalla macchina reale: non è inclusa nel repository
+2. **Estrarre `data.vbt`** dalla macchina reale: non � inclusa nel repository
 (vedi [NOTICE.md](NOTICE.md)).
 3. **Flash in-circuit** con payload SeaBIOS e validazione
    dell'avvio Linux con la sola inizializzazione grafica nativa,

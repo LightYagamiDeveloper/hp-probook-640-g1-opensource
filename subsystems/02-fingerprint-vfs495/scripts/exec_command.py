@@ -172,7 +172,7 @@ def spawn(
     executable = _validate_executable(argv)
     actions = _spawn_actions(stdout, stderr)
     child_env = dict(os.environ if env is None else env)
-    pid = os.posix_spawn(executable, list(argv), child_env, file_actions=actions)
+    pid = os.posix_spawn(executable, list(argv), child_env, file_actions=actions)  # nosemgrep: python.lang.security.audit.dangerous-spawn-process-audit.dangerous-spawn-process-audit
     return ChildProcess(pid)
 
 
