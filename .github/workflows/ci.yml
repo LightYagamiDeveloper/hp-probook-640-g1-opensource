@@ -52,7 +52,7 @@ jobs:
       # Il segreto SONAR_TOKEN manca nelle PR da fork: l'analisi si salta.
       - name: SonarCloud scan
         if: ${{ secrets.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       # Senza CODACY_PROJECT_TOKEN (PR da fork o segreto non ancora configurato)
