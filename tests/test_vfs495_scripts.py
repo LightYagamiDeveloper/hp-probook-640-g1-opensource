@@ -94,14 +94,14 @@ def harvest():
         return _LOADED["vfs495_harvest"]
     gdb = types.ModuleType("gdb")
 
-    class MemoryError(Exception):
+    class GdbMemoryError(Exception):
         pass
 
     class Breakpoint:
         def __init__(self, spec):
             self.spec = spec
 
-    gdb.MemoryError = MemoryError
+    gdb.MemoryError = GdbMemoryError
     gdb.Breakpoint = Breakpoint
     gdb.execute = lambda *args, **kwargs: None
     gdb.selected_frame = lambda: None
